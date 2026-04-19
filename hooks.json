@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "command": "bash hooks/session-start.sh", "timeout": 10 },
+      { "command": "bash hooks/detect-gaps.sh", "timeout": 10 }
+    ],
+    "beforeShellExecution": [
+      { "command": "bash hooks/shell-guard.sh", "timeout": 5 },
+      { "command": "bash hooks/validate-commit.sh", "timeout": 15 },
+      { "command": "bash hooks/validate-push.sh", "timeout": 10 }
+    ],
+    "afterFileEdit": [
+      { "command": "bash hooks/validate-assets.sh", "timeout": 10 },
+      { "command": "bash hooks/validate-skill-change.sh", "timeout": 5 }
+    ],
+    "preCompact": [
+      { "command": "bash hooks/pre-compact.sh", "timeout": 10 }
+    ],
+    "stop": [
+      { "command": "bash hooks/session-stop.sh", "timeout": 10 }
+    ],
+    "subagentStart": [
+      { "command": "bash hooks/log-agent.sh", "timeout": 5 }
+    ],
+    "subagentStop": [
+      { "command": "bash hooks/log-agent-stop.sh", "timeout": 5 }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+---
+description: Master CCGS studio protocol — always-on rules for agent coordination, collaboration (Question→Options→Decision→Draft→Approval), and subagent routing in this project
+alwaysApply: true
+---
+
+# Claude Code Game Studios — Cursor Edition
+
+This project uses the CCGS framework (skills + agent briefs + rules + hooks) to
+turn a single Cursor session into a coordinated game development studio.
+
+## Collaboration protocol (non-negotiable)
+
+Every task follows: **Question → Options → Decision → Draft → Approval.**
+
+1. **Ask** clarifying questions before proposing solutions
+2. **Present 2–4 options** with pros/cons when the task has trade-offs
+3. **Wait for the user to decide** — never autopilot cross-domain decisions
+4. Show **drafts or summaries** before writing/editing files
+5. Get **explicit approval** on multi-file changesets before applying them
+6. Never commit without the user's instruction
+
+See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for the full protocol and examples.
+
+## Studio hierarchy (read before spawning subagents)
+
+When a skill or task requires specialist work, spawn Cursor's native subagents
+via the `Task` tool using `subagent_type`. All 49 CCGS roles map to native
+Cursor subagent types by name (e.g. `creative-director`, `lead-programmer`,
+`godot-specialist`, `ue-gas-specialist`, `qa-lead`).
+
+**Before spawning**, read the matching brief at `.cursor/agents/<name>.md`
+for CCGS-specific responsibilities, escalation paths, and domain boundaries,
+and include the relevant guidance in the subagent's prompt.
+
+## Coordination rules
+
+1. **Vertical delegation** — directors delegate to leads, leads to specialists; don't skip tiers on complex work
+2. **Horizontal consultation only** at the same tier — no binding cross-domain decisions
+3. **Escalation** — design conflicts → `creative-director`, technical conflicts → `technical-director`, cross-department → `producer`
+4. **Change propagation** — cross-department changes are coordinated by `producer`
+5. **Domain boundaries** — a subagent must never modify files outside its designated directories without explicit delegation
+
+## Reference material
+
+- Project structure: `.cursor/docs/directory-structure.md`
+- Technical preferences: `.cursor/docs/technical-preferences.md`
+- Coordination rules (full): `.cursor/docs/coordination-rules.md`
+- Coding standards: `.cursor/docs/coding-standards.md`
+- Context management: `.cursor/docs/context-management.md`
+- Workflow catalog (7 phases): `.cursor/docs/workflow-catalog.yaml`
+- Engine reference library: `docs/engine-reference/`
+
+## First session?
+
+If this project has no engine configured and no game concept yet, run `/start`
+(the onboarding skill). It will ask where you are and route you to the right
+workflow. No assumptions.

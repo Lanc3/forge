@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node / Electron
+node_modules/
+dist/
+dist-electron/
+release/
+.vite/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Forge runtime data
+.forge/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Env files with secrets
+.forge.env
+.env
+.env.local
